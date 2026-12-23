@@ -1,18 +1,39 @@
+
+# ==========================================
 # Python virtual environments
+# ==========================================
 .venv/
 venv/
 env/
 ENV/
 
-# Python and pytest caches
+# ==========================================
+# Python cache and compiled files
+# ==========================================
 __pycache__/
 *.pyc
-.pytest_cache/
+*.pyo
+*.pyd
 
-# Generated local analysis and CI output
-/logs/
-/docs/plots/100/
-/reports/
-/pytest_results.txt
+# ==========================================
+# Automated testing and code quality
+# ==========================================
+.pytest_cache/
+.ruff_cache/
 .coverage
 htmlcov/
+coverage.xml
+/pytest_results.txt
+
+# ==========================================
+# Generated ECG outputs
+# ==========================================
+/logs/
+/reports/
+/docs/plots/100/
+
+# ==========================================
+# Operating system temporary files
+# ==========================================
+.DS_Store
+Thumbs.db

@@ -59,3 +59,13 @@
 |---|---|
 | `git stash list` | Lists saved working tree changes. |
 | `git stash show --stat "stash@{0}"` | Summarizes changes in the latest stash. |
+
+
+## Git Ignore Management
+
+| Command | Description |
+|---|---|
+| `git check-ignore -v <path>` | Displays the ignore rule applied to a path. |
+| `git ls-files -ci --exclude-standard` | Lists tracked files matching ignore rules. |
+| `git rm --cached <file>` | Stops tracking a file while preserving the local copy. |
+
