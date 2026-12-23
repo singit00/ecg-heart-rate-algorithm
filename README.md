@@ -4,6 +4,8 @@ A Python-based signal processing project for estimating heart rate from electroc
 
 The project processes locally stored ECG data offline, generates plots and reports, and supports automated software testing. It is intended for engineering, learning and experimentation, not clinical use or diagnosis.
 
+[![ECG Algorithm CI](https://github.com/singit00/ecg-heart-rate-algorithm/actions/workflows/ci.yml/badge.svg)](https://github.com/singit00/ecg-heart-rate-algorithm/actions/workflows/ci.yml)
+
 ## Features
 
 - Load ECG recordings and reference annotations in WFDB format.
@@ -272,6 +274,11 @@ The workflow checks out the repository, sets up Python 3.12, installs and checks
 The workflow uses a headless Matplotlib backend and does not require a graphical desktop environment.
 
 **Status:** The test suite has been verified locally. The first actual GitHub Actions run must still be completed and reviewed in the GitHub repository.
+
+## Developer Documentation
+
+- [Git Commands Reference](docs/guides/git_commands.md)
+- [Python Commands Reference](docs/guides/python_commands.md)
 
 ## DevOps Roadmap
 
