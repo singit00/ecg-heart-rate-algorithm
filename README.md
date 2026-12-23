@@ -276,6 +276,7 @@ The workflow uses a headless Matplotlib backend and does not require a graphical
 ## Developer Documentation
 
 - [Git Commands Reference](docs/guides/git_commands.md)
+- [Python Commands Reference](docs/guides/python_commands.md)
 
 ## DevOps Roadmap
 

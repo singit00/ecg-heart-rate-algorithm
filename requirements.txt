@@ -1,6 +1,19 @@
-numpy
-scipy
-pandas
-matplotlib
-wfdb
-pytest
+
+# ECG Heart Rate Algorithm
+# Python 3.12
+
+# Numerical computation
+numpy==2.5.2
+scipy==1.18.0
+
+# Data processing
+pandas==3.0.5
+
+# Data visualization
+matplotlib==3.11.1
+
+# ECG data acquisition and annotations
+wfdb==4.3.1
+
+# Automated testing
+pytest==9.1.1
