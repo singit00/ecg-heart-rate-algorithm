@@ -273,6 +273,10 @@ The workflow uses a headless Matplotlib backend and does not require a graphical
 
 **Status:** The test suite has been verified locally. The first actual GitHub Actions run must still be completed and reviewed in the GitHub repository.
 
+## Developer Documentation
+
+- [Git Commands Reference](docs/guides/git_commands.md)
+
 ## DevOps Roadmap
 
 | Sprint | Objective |
