@@ -4,6 +4,8 @@ A Python-based signal processing project for estimating heart rate from electroc
 
 The project processes locally stored ECG data offline, generates plots and reports, and supports automated software testing. It is intended for engineering, learning and experimentation, not clinical use or diagnosis.
 
+[![ECG Algorithm CI](https://github.com/singit00/ecg-heart-rate-algorithm/actions/workflows/ci.yml/badge.svg)](https://github.com/singit00/ecg-heart-rate-algorithm/actions/workflows/ci.yml)
+
 ## Features
 
 - Load ECG recordings and reference annotations in WFDB format.
