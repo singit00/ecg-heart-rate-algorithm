@@ -1,4 +1,10 @@
+from pathlib import Path
+import logging
+
+
 import wfdb
+
+logger = logging.getLogger(__name__)
 
 def load_ecg(record_name):
     """
@@ -18,9 +24,10 @@ def load_ecg(record_name):
     """
     # Load the ECG record from the local data directory
     record = wfdb.rdrecord(
-        f"data/{record_name}"
+        str(Path(__file__).resolve().parents[1] / "data" / record_name)
     )
 
+    logger.info("ECG successfully loaded from record: %s", record_name)
     # Extract the first ECG signal channel
     ecg = record.p_signal[:, 0]
 

@@ -1,7 +1,18 @@
-*.pyc
-
 # Python virtual environments
 .venv/
 venv/
 env/
 ENV/
+
+# Python and pytest caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated local analysis and CI output
+/logs/
+/docs/plots/100/
+/reports/
+/pytest_results.txt
+.coverage
+htmlcov/

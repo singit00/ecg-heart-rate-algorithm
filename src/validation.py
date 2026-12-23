@@ -1,3 +1,4 @@
+from pathlib import Path
 import wfdb
 import numpy as np
 
@@ -5,7 +6,7 @@ import numpy as np
 #def load_reference_annotations(record_name):
 
 #    annotation = wfdb.rdann(
-#        f"data/{record_name}",
+#        str(Path(__file__).resolve().parents[1] / "data" / record_name),
 #        "atr"
 #    )
 
@@ -41,7 +42,7 @@ def load_reference_beats(record_name):
     # Load the expert reference annotations associated
     # with the selected ECG record
     annotation = wfdb.rdann(
-        f"data/{record_name}",
+        str(Path(__file__).resolve().parents[1] / "data" / record_name),
         "atr"
     )
 

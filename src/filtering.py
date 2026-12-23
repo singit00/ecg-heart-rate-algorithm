@@ -35,8 +35,8 @@ def bandpass_filter(signal, fs, lowcut=0.5, highcut=40.0, order=4):
     # Normalize the cutoff frequencies with respect to the
     # Nyquist frequency for the digital filter design
 
-    low = lowcut / nyquist #low = config["filter"]["lowcut_hz"] / nyquist
-    high = highcut / nyquist #high = config["filter"]["highcut_hz"] / nyquist
+    low = lowcut / nyquist # low = config["filter"]["lowcut_hz"] / nyquist
+    high = highcut / nyquist # high = config["filter"]["highcut_hz"] / nyquist
     
     numerator , denominator  = butter(
         order, #config["filter"]["order"],
@@ -53,3 +53,4 @@ def bandpass_filter(signal, fs, lowcut=0.5, highcut=40.0, order=4):
     )
 
     return filtered_signal
+
