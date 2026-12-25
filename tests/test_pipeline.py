@@ -1,17 +1,8 @@
-import sys
-from pathlib import Path
-
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PROJECT_ROOT))
-
 import numpy as np
 
 from src.filtering import bandpass_filter
+from src.heart_rate import calculate_heart_rate, calculate_rr_intervals
 from src.peak_detection import detect_r_peaks
-from src.heart_rate import (
-    calculate_rr_intervals,
-    calculate_heart_rate
-)
 
 
 def test_complete_ecg_processing_pipeline():

@@ -26,3 +26,92 @@
 | `python -m pytest -q` | Executes tests with compact output. |
 | `python -m pytest -x` | Stops after the first failed test. |
 | `python -m pytest -v --junitxml=reports/junit.xml` | Executes tests and generates a JUnit report. |
+
+## Static Code Analysis with Ruff
+
+Ruff is used to enforce Python coding standards, organize
+imports and detect potential code quality issues.
+
+The Ruff configuration is defined in `pyproject.toml`.
+
+| Command | Description |
+|---------|-------------|
+| `python -m ruff --version` | Display the installed Ruff version. |
+| `python -m ruff check .` | Perform static code analysis on the entire project. |
+| `python -m ruff check tests/` | Analyze only the test files. |
+| `python -m ruff check . --statistics` | Display detected issues grouped by rule. |
+| `python -m ruff check . --fix` | Automatically resolve safely fixable lint issues. |
+| `python -m ruff check . --select I001 --fix` | Automatically organize Python imports. |
+| `python -m ruff check tests/ --select I001 --fix` | Automatically organize imports in test files. |
+
+### Ruff Rules
+
+| Rule | Description |
+|------|-------------|
+| E402 | Module-level import not at the top of the file. |
+| I001 | Unsorted or incorrectly formatted imports. |
+| N999 | Invalid Python module name. |
+| RUF059 | Unused unpacked variable. |
+
+### Configuration
+
+Ruff rules and project-specific exceptions are centrally
+managed in `pyproject.toml`.
+
+The existing `Logger` package is intentionally excluded
+from the N999 naming check in its `__init__.py` file.
+
+Unsafe automatic fixes should not be applied without
+reviewing their potential impact on existing functionality.
+
+## Pytest Configuration
+
+The pytest configuration is centrally managed in
+`pyproject.toml`.
+
+The project root is configured as the Python search path,
+and the `tests/` directory is used for default test
+discovery.
+
+This eliminates the need for individual `sys.path.insert()`
+statements in the test files.
+
+## Local Quality Verification
+
+Before committing source code changes, execute the
+following commands:
+
+### 1. Verify Python Dependencies
+
+```bash
+python -m pip check
+```
+
+### 2. Run Static Code Analysis
+
+```bash
+python -m ruff check .
+```
+
+### 3. Run Automated Tests
+
+```bash
+MPLBACKEND=Agg python -m pytest -v
+```
+
+### 4. Generate the JUnit Test Report
+
+```bash
+MPLBACKEND=Agg python -m pytest -v --junitxml=reports/junit.xml
+```
+
+### Acceptance Criteria
+
+- All Python dependencies are compatible.
+- All Ruff checks pass.
+- All automated tests pass.
+- The JUnit test report is successfully generated.
+- Existing ECG algorithm functionality is preserved.
+
+All quality checks should pass before committing and
+pushing changes to the remote repository.
