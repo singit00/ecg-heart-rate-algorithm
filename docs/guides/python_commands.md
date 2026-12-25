@@ -115,3 +115,62 @@ MPLBACKEND=Agg python -m pytest -v --junitxml=reports/junit.xml
 
 All quality checks should pass before committing and
 pushing changes to the remote repository.
+
+## Code Coverage with pytest-cov
+
+pytest-cov measures the percentage of application code
+executed by automated tests.
+
+Coverage configuration is centrally managed in
+`pyproject.toml`.
+
+| Command | Description |
+|---------|-------------|
+| `python -m pip show pytest-cov` | Display the installed pytest-cov version. |
+| `python -m coverage --version` | Display the installed coverage.py version. |
+| `MPLBACKEND=Agg python -m pytest -v --cov` | Run automated tests with coverage measurement. |
+| `MPLBACKEND=Agg python -m pytest -v --cov --cov-report=term-missing` | Display coverage statistics and uncovered lines. |
+| `MPLBACKEND=Agg python -m pytest -v --cov --cov-report=html` | Generate an HTML coverage report. |
+| `MPLBACKEND=Agg python -m pytest -v --cov --cov-report=xml` | Generate an XML coverage report. |
+| `explorer.exe reports/htmlcov/index.html` | Open the HTML coverage report on Windows. |
+| `python -m coverage erase` | Remove previously collected coverage data. |
+
+### Generate All Test and Coverage Reports
+
+```bash
+MPLBACKEND=Agg python -m pytest -v \
+  --cov \
+  --cov-report=term-missing \
+  --cov-report=html \
+  --cov-report=xml \
+  --junitxml=reports/junit.xml
+```
+
+### Generated Reports
+
+| File | Purpose |
+|------|---------|
+| `reports/junit.xml` | Automated test results. |
+| `reports/coverage.xml` | Machine-readable coverage report. |
+| `reports/htmlcov/index.html` | Interactive HTML coverage report. |
+| `.coverage` | Raw coverage measurement data. |
+
+Generated reports are excluded from Git version control.
+
+### Coverage Configuration
+
+- Statement coverage measurement.
+- Package-based source selection.
+- Subprocess coverage enabled.
+- Relative source paths enabled.
+- Minimum required coverage: 85%.
+
+### Sprint 2 Coverage Baseline
+
+- Initial coverage: 77.56%.
+- Improved coverage: 87.80%.
+- Automated tests: 13 passed.
+- Minimum coverage threshold: 85%.
+
+Code coverage is a quality indicator but does not
+guarantee complete functional correctness.
