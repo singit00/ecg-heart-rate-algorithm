@@ -34,43 +34,58 @@ The project processes locally stored ECG data offline, generates plots and repor
 
 ## Project Structure
 
+## Repository Structure
+
 ```text
 ecg-heart-rate-algorithm/
-├── .github/workflows/ci.yml    # CI workflow (Sprint 1)
-├── .vscode/                    # VS Code configuration
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── .vscode/
+│   ├── extensions.json
+│   └── launch.json
 ├── common/
 │   ├── __init__.py
-│   ├── plot.py                 # Plot generation
-│   └── report.py               # ECG statistics and filter reports
+│   ├── plot.py
+│   └── report.py
 ├── data/
-│   ├── 100.atr                 # Reference annotations
-│   ├── 100.dat                 # ECG samples
-│   └── 100.hea                 # Record metadata
-├── docs/plots/                 # Generated plots and reports
+│   ├── 100.atr
+│   ├── 100.dat
+│   └── 100.hea
+├── docs/
+│   ├── guides/
+│   │   ├── git_commands.md
+│   │   └── python_commands.md
+│   └── plots/
 ├── Logger/
-│   └── logger.py               # Duration-specific logging
-├── logs/                      # Generated application logs
+│   ├── __init__.py
+│   └── logger.py
 ├── src/
-│   ├── load_ecg.py             # ECG loading
-│   ├── frequency_analysis.py   # FFT analysis
-│   ├── filtering.py            # Bandpass filtering
-│   ├── peak_detection.py       # R-peak detection
-│   ├── heart_rate.py           # RR intervals and BPM
-│   ├── preprocessing.py       # Preprocessing module
-│   └── validation.py          # Reference beat evaluation
+│   ├── __init__.py
+│   ├── filtering.py
+│   ├── frequency_analysis.py
+│   ├── heart_rate.py
+│   ├── load_ecg.py
+│   ├── peak_detection.py
+│   ├── preprocessing.py
+│   └── validation.py
 ├── tests/
+│   ├── test_cli_smoke.py
+│   ├── test_ecg_regression.py
 │   ├── test_filtering.py
 │   ├── test_heart_rate.py
+│   ├── test_logger.py
 │   ├── test_peak_detection.py
 │   ├── test_pipeline.py
 │   ├── test_plot_pipeline.py
-│   ├── test_validation.py
-│   └── test_cli_smoke.py       # New in Sprint 1
-├── config.json                 # Application settings
-├── main.py                     # Application entry point
-├── requirements.txt            # Python dependencies
+│   ├── test_preprocessing.py
+│   └── test_validation.py
 ├── .gitignore
-└── README.md
+├── config.json
+├── main.py
+├── pyproject.toml
+├── README.md
+└── requirements.txt
 ```
 
 This structure reflects the repository cleanup and planned Sprint 1 integration. The obsolete experimental entry point and legacy utility module are no longer required. Other package initialization files are omitted for clarity. Copy the Sprint 1 implementation files into the project before using the CI workflow or running the new smoke test.
