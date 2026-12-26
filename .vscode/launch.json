@@ -18,7 +18,10 @@
             "type": "debugpy",
             "request": "launch",
             "module": "pytest",
-            "args": ["-v", "-s"],
+            "args": [
+                "-v",
+                "-s"
+            ],
             "cwd": "${workspaceFolder}",
             "console": "integratedTerminal",
             "justMyCode": true
@@ -28,11 +31,78 @@
             "type": "debugpy",
             "request": "launch",
             "module": "pytest",
-            "args": ["${file}", "-v", "-s"],
+            "args": [
+                "${file}",
+                "-v",
+                "-s"
+            ],
             "cwd": "${workspaceFolder}",
             "console": "integratedTerminal",
             "justMyCode": true
+        },
+        {
+            "name": "ECG: Run Regression Tests",
+            "type": "debugpy",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "module": "pytest",
+            "args": [
+                "-v",
+                "tests/test_logger.py",
+                "tests/test_ecg_regression.py",
+                "tests/test_preprocessing.py",
+                "tests/test_cli_smoke.py"
+            ],
+            "env": {
+                "MPLBACKEND": "Agg"
+            }
+        },
+        {
+            "name": "ECG: Static Code Analysis",
+            "type": "debugpy",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "module": "ruff",
+            "args": [
+                "check",
+                "."
+            ]
+        },
+        {
+            "name": "ECG: Check Python Dependencies",
+            "type": "debugpy",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "module": "pip",
+            "args": [
+                "check"
+            ]
+        },
+        {
+            "name": "ECG: Complete Quality Verification (Tests and Coverage)",
+            "type": "debugpy",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "module": "pytest",
+            "args": [
+                "-v",
+                "--cov",
+                "--cov-report=term-missing",
+                "--cov-report=html",
+                "--cov-report=xml",
+                "--junitxml=reports/junit.xml"
+            ],
+            "env": {
+                "MPLBACKEND": "Agg"
+            }
         }
-
     ]
 }
