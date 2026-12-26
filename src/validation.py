@@ -1,7 +1,7 @@
 from pathlib import Path
-import wfdb
-import numpy as np
 
+import numpy as np
+import wfdb
 
 #def load_reference_annotations(record_name):
 

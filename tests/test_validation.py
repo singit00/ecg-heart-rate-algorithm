@@ -1,15 +1,6 @@
-import sys
-from pathlib import Path
-
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PROJECT_ROOT))
-
 import numpy as np
 
-from src.validation import (
-    evaluate_detection,
-    calculate_metrics
-)
+from src.validation import calculate_metrics, evaluate_detection
 
 
 def test_validation_counts_tp_fp_fn_correctly():
@@ -48,6 +39,11 @@ def test_validation_counts_tp_fp_fn_correctly():
     np.testing.assert_array_equal(
         false_positive_peaks,
         np.array([900])
+    )
+
+    np.testing.assert_array_equal(
+        timing_errors,
+        np.array([0, 0])
     )
 
 

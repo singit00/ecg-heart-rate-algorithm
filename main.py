@@ -4,15 +4,15 @@ from pathlib import Path
 
 import numpy as np
 
-from Logger.logger import setup_logger
 from common.plot import Plot
-from common.report import save_ecg_statistics, append_filter_configuration
-from src.load_ecg import load_ecg
-from src.frequency_analysis import calculate_fft
+from common.report import append_filter_configuration, save_ecg_statistics
+from Logger.logger import setup_logger
 from src.filtering import bandpass_filter
+from src.frequency_analysis import calculate_fft
+from src.heart_rate import calculate_heart_rate, calculate_rr_intervals
+from src.load_ecg import load_ecg
 from src.peak_detection import detect_r_peaks
-from src.heart_rate import calculate_rr_intervals, calculate_heart_rate
-from src.validation import load_reference_beats, evaluate_detection, calculate_metrics
+from src.validation import calculate_metrics, evaluate_detection, load_reference_beats
 
 ROOT = Path(__file__).resolve().parent
 logger = logging.getLogger(__name__)

@@ -35,9 +35,22 @@ jobs:
           python -m pip install -r requirements.txt
           python -m pip check
 
-      - name: Run automated tests
+      - name: Run static code analysis
         run: |
-          python -m pytest -v --junitxml=reports/junit.xml
+          python -m ruff check .
+
+      # - name: Run automated tests
+      #  run: |
+      #    python -m pytest -v --junitxml=reports/junit.xml
+
+      - name: Run automated tests with coverage
+        run: |
+          python -m pytest -v \
+            --cov \
+            --cov-report=term-missing \
+            --cov-report=html \
+            --cov-report=xml \
+            --junitxml=reports/junit.xml
 
       - name: Upload test results
         if: always()
@@ -45,4 +58,14 @@ jobs:
         with:
           name: ecg-test-results
           path: reports/junit.xml
+          if-no-files-found: warn
+
+      - name: Upload coverage reports
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: ecg-coverage-reports
+          path: |
+            reports/coverage.xml
+            reports/htmlcov/
           if-no-files-found: warn

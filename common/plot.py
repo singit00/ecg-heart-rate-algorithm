@@ -1,7 +1,7 @@
 import logging
 from pathlib import Path
-from matplotlib.figure import Figure
 
+from matplotlib.figure import Figure
 
 logger = logging.getLogger(__name__)
 

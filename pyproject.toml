@@ -1,0 +1,52 @@
+[tool.ruff]                             # default configuration for Ruff
+target-version = "py312"                # target Python version for linting
+line-length = 88                        # maximum line length for linting
+
+[tool.ruff.lint]                        # default configuration for linting
+select = [
+    "E4",                               # selected Python style and syntax checks E4, E7, E9
+    "E7",
+    "E9",
+    "F",                                # detect common programming errors
+    "I",                                # import organization
+    "N999",                             # module naming conventions
+    "RUF059"                            # detect unused unpacked variables
+]
+
+[tool.ruff.lint.per-file-ignores]       # ignore specific rules for specific files
+"Logger/__init__.py" = ["N999"]         # ignore module naming convention for Logger/__init__.py
+
+# Pytest configuration
+[tool.pytest.ini_options]               
+pythonpath = ["."]                      # Adds the project root to the Python search path during pytest execution
+testpaths = ["tests"]                   # Defines the default directory for test discovery
+
+# Code coverage configuration
+[tool.coverage.run]
+source_pkgs = [
+    "src",
+    "common",
+    "Logger",
+    "main"
+]
+
+branch = false                          # measures statement coverage initially
+patch = ["subprocess"]                  # enables coverage measurement in Python subprocesses
+relative_files = true                   # stores relative source paths to help combine coverage from different directories
+
+
+# Coverage report configuration
+[tool.coverage.report]
+show_missing = true                      # displays source code lines not covered by tests
+precision = 2                            # displays coverage percentages with two decimal places
+fail_under = 85                          # minimum coverage threshold for the test suite to pass
+
+
+# HTML coverage report
+[tool.coverage.html]
+directory = "reports/htmlcov"            # defines the HTML report destination
+
+
+# XML coverage report
+[tool.coverage.xml]
+output = "reports/coverage.xml"          # defines the XML report destination

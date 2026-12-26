@@ -3,10 +3,10 @@
 
 import json
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 
 def test_main_creates_report_plots_and_duration_log(tmp_path):

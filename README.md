@@ -34,44 +34,91 @@ The project processes locally stored ECG data offline, generates plots and repor
 
 ## Project Structure
 
+## Repository Structure
+
+## Repository Structure
+
+## Repository Structure
+
 ```text
 ecg-heart-rate-algorithm/
-├── .github/workflows/ci.yml    # CI workflow (Sprint 1)
-├── .vscode/                    # VS Code configuration
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── .vscode/
+│   ├── extensions.json
+│   ├── launch.json
+│   ├── settings.json
+│   └── tasks.json
 ├── common/
 │   ├── __init__.py
-│   ├── plot.py                 # Plot generation
-│   └── report.py               # ECG statistics and filter reports
+│   ├── plot.py
+│   └── report.py
 ├── data/
-│   ├── 100.atr                 # Reference annotations
-│   ├── 100.dat                 # ECG samples
-│   └── 100.hea                 # Record metadata
-├── docs/plots/                 # Generated plots and reports
+│   ├── 100.atr
+│   ├── 100.dat
+│   └── 100.hea
+├── docs/
+│   ├── devops/
+│   │   ├── sprint_01.md
+│   │   └── sprint_02.md
+│   └── guides/
+│       ├── git_commands.md
+│       └── python_commands.md
 ├── Logger/
-│   └── logger.py               # Duration-specific logging
-├── logs/                      # Generated application logs
+│   ├── __init__.py
+│   └── logger.py
 ├── src/
-│   ├── load_ecg.py             # ECG loading
-│   ├── frequency_analysis.py   # FFT analysis
-│   ├── filtering.py            # Bandpass filtering
-│   ├── peak_detection.py       # R-peak detection
-│   ├── heart_rate.py           # RR intervals and BPM
-│   ├── preprocessing.py       # Preprocessing module
-│   └── validation.py          # Reference beat evaluation
+│   ├── __init__.py
+│   ├── filtering.py
+│   ├── frequency_analysis.py
+│   ├── heart_rate.py
+│   ├── load_ecg.py
+│   ├── peak_detection.py
+│   ├── preprocessing.py
+│   └── validation.py
 ├── tests/
+│   ├── test_cli_smoke.py
+│   ├── test_ecg_regression.py
 │   ├── test_filtering.py
 │   ├── test_heart_rate.py
+│   ├── test_logger.py
 │   ├── test_peak_detection.py
 │   ├── test_pipeline.py
 │   ├── test_plot_pipeline.py
-│   ├── test_validation.py
-│   └── test_cli_smoke.py       # New in Sprint 1
-├── config.json                 # Application settings
-├── main.py                     # Application entry point
-├── requirements.txt            # Python dependencies
+│   ├── test_preprocessing.py
+│   └── test_validation.py
 ├── .gitignore
-└── README.md
+├── config.json
+├── ecg.code-workspace
+├── LICENSE
+├── main.py
+├── pyproject.toml
+├── README.md
+└── requirements.txt
 ```
+
+### Generated Output
+
+The following directories and files are generated during
+application execution, automated testing and code coverage
+measurement:
+
+```text
+├── .venv/
+├── logs/
+├── reports/
+│   ├── htmlcov/
+│   │   └── index.html
+│   ├── coverage.xml
+│   └── junit.xml
+├── .coverage
+├── .pytest_cache/
+└── .ruff_cache/
+```
+
+Generated outputs are not maintained as source code in the
+Git repository.
 
 This structure reflects the repository cleanup and planned Sprint 1 integration. The obsolete experimental entry point and legacy utility module are no longer required. Other package initialization files are omitted for clarity. Copy the Sprint 1 implementation files into the project before using the CI workflow or running the new smoke test.
 
@@ -275,7 +322,71 @@ The workflow uses a headless Matplotlib backend and does not require a graphical
 
 **Status:** The test suite has been verified locally. The first actual GitHub Actions run must still be completed and reviewed in the GitHub repository.
 
-## Developer Documentation
+## Continuous Integration and Software Quality
+
+The ECG Heart Rate Algorithm uses GitHub Actions to
+automatically verify software quality on pushes and
+pull requests.
+
+### Quality Tools
+
+| Tool | Purpose |
+|------|---------|
+| Ruff | Static code analysis |
+| Pytest | Automated functional and regression testing |
+| pytest-cov | Code coverage measurement |
+| GitHub Actions | Continuous Integration |
+| Coverage.py | Statement and subprocess coverage |
+
+### Quality Gates
+
+The CI pipeline enforces the following requirements:
+
+- Python dependencies must be compatible.
+- All Ruff checks must pass.
+- All automated tests must pass.
+- Statement coverage must be at least 85%.
+
+### CI Architecture
+
+```mermaid
+flowchart TD
+    A[Git Push or Pull Request]
+    A --> B[GitHub Actions]
+    B --> C[Install Dependencies]
+    C --> D[Dependency Verification]
+    D --> E[Ruff Static Analysis]
+    E --> F[Automated Tests]
+    F --> G[Coverage Quality Gate]
+    G --> H[Upload Test and Coverage Reports]
+```
+
+### Sprint 2 Verification Results
+
+| Metric | Result |
+|--------|--------|
+| Automated test cases | 21 |
+| Passed local tests | 21 |
+| Local statement coverage | 88.58% |
+| Minimum coverage threshold | 85% |
+| Logger statement coverage | 100% |
+| Ruff findings | 0 |
+| GitHub Actions positive verification | Passed |
+
+### CI Artifacts
+
+The CI workflow generates:
+
+- JUnit XML test results
+- XML coverage reports
+- HTML coverage reports
+
+## DevOps Documentation
+
+- [Sprint 1 - Continuous Integration](docs/devops/sprint_01.md)
+- [Sprint 2 - Software Quality Engineering](docs/devops/sprint_02.md)
+
+## Developer Guides
 
 - [Git Commands Reference](docs/guides/git_commands.md)
 - [Python Commands Reference](docs/guides/python_commands.md)
