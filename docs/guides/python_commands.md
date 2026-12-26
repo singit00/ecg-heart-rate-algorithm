@@ -174,3 +174,33 @@ Generated reports are excluded from Git version control.
 
 Code coverage is a quality indicator but does not
 guarantee complete functional correctness.
+
+## Regression Testing
+
+| Command | Description |
+|---------|-------------|
+| `python -m pytest tests/test_logger.py -v` | Execute logger regression tests. |
+| `python -m pytest tests/test_ecg_regression.py -v` | Execute ECG boundary condition tests. |
+| `python -m pytest tests/test_preprocessing.py -v` | Execute preprocessing tests. |
+| `python -m pytest tests/test_cli_smoke.py -v` | Verify end-to-end CLI execution. |
+
+## Coverage Quality Gate Verification
+
+| Command | Description |
+|---------|-------------|
+| `python -m pytest --cov --cov-report=term-missing` | Execute tests with the configured coverage threshold. |
+| `python -m pytest --cov --cov-fail-under=100` | Temporarily override the threshold to verify failure handling. |
+
+A failed coverage quality gate returns a non-zero
+exit status even when all functional tests pass.
+
+## VS Code Quality Verification
+
+The launch.json configuration provides dedicated
+execution options for:
+
+- Automated tests
+- Regression tests
+- Static code analysis
+- Dependency verification
+- Test execution and coverage report generation

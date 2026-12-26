@@ -69,3 +69,27 @@
 | `git ls-files -ci --exclude-standard` | Lists tracked files matching ignore rules. |
 | `git rm --cached <file>` | Stops tracking a file while preserving the local copy. |
 
+## Temporary Quality Gate Verification Branches
+
+| Command | Description |
+|---------|-------------|
+| `git switch -c <branch>` | Create and switch to a new branch. |
+| `git rm <file>` | Remove a tracked file and stage its deletion. |
+| `git push -u origin <branch>` | Publish a branch and configure upstream tracking. |
+| `git switch <branch>` | Switch to an existing branch. |
+| `git push origin --delete <branch>` | Delete a remote branch. |
+| `git branch -d <branch>` | Delete a local branch using Git's merge safety checks. |
+| `git branch -D <branch>` | Force-delete a local branch without merge safety checks. |
+| `git fetch --prune` | Remove obsolete remote-tracking references. |
+| `git diff --check` | Check changes for whitespace errors and conflict markers. |
+
+### Quality Gate Verification Strategy
+
+Intentional CI failures are tested on isolated branches.
+
+Experimental branches must never be merged into the
+main development branch.
+
+Force deletion is only used when unmerged experimental
+changes are intentionally discarded.
+
